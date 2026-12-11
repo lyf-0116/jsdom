@@ -82,6 +82,14 @@ describe("Garbage collection", () => {
     },
   );
 
+  it(
+    "does not retain nodes or listeners from repeated removed DOM operations",
+    { timeout: 5000 },
+    () => {
+      assert.equal(runFixture("dom-lifecycle-stress-with-gc.js"), "collected");
+    },
+  );
+
   it("keeps media query lists alive while they have change listeners", { timeout: 5000 }, () => {
     assert.equal(runFixture("media-query-lists-with-gc.mjs"), "collected");
   });
